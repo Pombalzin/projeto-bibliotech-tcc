@@ -17,8 +17,8 @@
   </div>
 
   <div>
-    <%= form.label :turma, style: "display: block" %>
-    <%= form.text_field :turma %>
+    <%= form.label :turma_id, style: "display: block" %>
+    <%= form.collection_select :turma_id, Turma.all, :id, :nome, prompt: "Selecione a Turma" %>
   </div>
 
   <div>

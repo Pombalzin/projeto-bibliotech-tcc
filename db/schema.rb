@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_28_220342) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_28_220436) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -18,8 +18,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_28_220342) do
     t.datetime "created_at", null: false
     t.string "matricula"
     t.string "nome"
-    t.string "turma"
+    t.bigint "turma_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["turma_id"], name: "index_alunos_on_turma_id"
   end
 
   create_table "turmas", force: :cascade do |t|
@@ -27,4 +28,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_28_220342) do
     t.string "nome"
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "alunos", "turmas"
 end

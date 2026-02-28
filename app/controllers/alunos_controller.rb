@@ -65,6 +65,6 @@ class AlunosController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def aluno_params
-      params.expect(aluno: [ :nome, :turma, :matricula ])
+      params.expect(aluno: [ :nome, :turma_id, :matricula ])
     end
 end
